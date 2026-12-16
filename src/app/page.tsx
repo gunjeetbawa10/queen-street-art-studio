@@ -1,335 +1,285 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  AnimatePresence,
-} from "framer-motion";
-import {
-  ArrowUpRight,
-  Check,
-  MapPin,
-  Palette,
-  Phone,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const WORKS = [
   {
-    id: "w1",
+    id: "01",
     title: "Firth of Forth at Dusk",
-    medium: "Oil & Cold Wax on Linen · 100 × 120 cm",
-    category: "Landscapes",
+    medium: "Oil & Cold Wax on Belgian Linen",
+    size: "100 × 120 cm",
     price: "£1,450",
     image: "/images/queenstreet-editorial.jpg",
   },
   {
-    id: "w2",
-    title: "New Town Winter Light",
-    medium: "Impasto Oil on Board · 80 × 80 cm",
-    category: "Landscapes",
+    id: "02",
+    title: "Georgian Winter Light",
+    medium: "Impasto Oil on Birch Panel",
+    size: "80 × 80 cm",
     price: "£920",
     image: "/images/queenstreet-hero.jpg",
   },
   {
-    id: "w3",
-    title: "Cobalt & Ochre Study IV",
-    medium: "Mixed Media on Archival Paper · 70 × 90 cm",
-    category: "Mixed Media",
+    id: "03",
+    title: "Ultramarine & Ochre Study",
+    medium: "Mixed Media on Archival Cotton",
+    size: "70 × 90 cm",
     price: "£680",
     image: "/images/queenstreet-editorial.jpg",
   },
   {
-    id: "w4",
-    title: "Bespoke Private Commission",
-    medium: "Tailored Scale & Palette for Interiors",
-    category: "Commissions",
+    id: "04",
+    title: "Private Commission",
+    medium: "Bespoke Scale & Palette",
+    size: "By Consultation",
     price: "From £750",
     image: "/images/queenstreet-hero.jpg",
   },
 ];
 
-export default function QueenStreetHome() {
-  const [filter, setFilter] = useState("All");
+export default function QueenStreetMuseum() {
+  const [inspecting, setInspecting] = useState<(typeof WORKS)[0] | null>(null);
   const [sent, setSent] = useState(false);
-  const [visitor, setVisitor] = useState({ name: "", email: "", note: "" });
-
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.09]);
-
-  const filtered =
-    filter === "All" ? WORKS : WORKS.filter((w) => w.category === filter);
+  const [form, setForm] = useState({ name: "", email: "", note: "" });
 
   return (
-    <div className="min-h-screen bg-[#F4EFE6] text-[#141923]">
-      {/* Museum Header */}
-      <header className="sticky top-0 z-50 border-b border-[#141923]/10 bg-[#F4EFE6]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-          <a href="#" className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2243B6] text-[#F4EFE6]">
-              <Palette className="h-4 w-4" />
-            </div>
-            <div>
-              <span className="font-serif block text-xl font-medium">
-                Queen Street Art Studio
-              </span>
-              <span className="block text-[10px] uppercase tracking-[0.24em] text-[#A64B2A]">
-                39b Queen Street · Edinburgh EH2
-              </span>
-            </div>
+    <div className="min-h-screen bg-[#F8F6F2] text-[#121212] selection:bg-[#1D39A8] selection:text-[#F8F6F2]">
+      {/* Museum Top Bar */}
+      <header className="sticky top-0 z-40 border-b border-[#121212]/12 bg-[#F8F6F2]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 text-[11px] uppercase tracking-[0.24em] lg:px-12">
+          <a href="#" className="font-medium">
+            Queen Street Art Studio
           </a>
-
-          <nav className="hidden items-center gap-8 text-xs font-medium uppercase tracking-[0.18em] text-[#141923]/70 md:flex">
-            <a href="#catalogue" className="hover:text-[#2243B6]">
-              Catalogue
-            </a>
-            <a href="#visit" className="hover:text-[#2243B6]">
-              Private Viewing
-            </a>
-          </nav>
-
+          <span className="hidden text-[#121212]/50 md:block">
+            39B QUEEN STREET · NEW TOWN, EDINBURGH EH2
+          </span>
           <a
-            href="#visit"
-            className="rounded-full bg-[#141923] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F4EFE6] transition hover:bg-[#2243B6]"
+            href="#viewing"
+            className="border-b border-[#121212] pb-0.5 transition hover:border-[#1D39A8] hover:text-[#1D39A8]"
           >
-            Enquire
+            Private Viewing
           </a>
         </div>
       </header>
 
-      {/* Gallery Hero */}
-      <section ref={heroRef} className="pt-12 pb-20 lg:pt-20 lg:pb-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#2243B6]/25 bg-white/70 px-4 py-1.5 text-xs font-medium text-[#2243B6]">
-                <Star className="h-3.5 w-3.5 fill-[#A64B2A] text-[#A64B2A]" />
-                <span>5.0★ Edinburgh New Town Independent Gallery</span>
-              </div>
-              <motion.h1
-                initial={{ opacity: 0, y: 26 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.85, ease: EASE }}
-                className="font-serif mt-6 text-5xl leading-[1.03] font-normal tracking-tight sm:text-7xl"
-              >
-                Original contemporary art, painted in the heart of{" "}
-                <span className="italic text-[#2243B6]">Edinburgh</span>.
-              </motion.h1>
+      {/* Exhibition Poster Hero */}
+      <section className="pt-12 pb-24 lg:pt-20 lg:pb-32">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.95, ease: EASE }}
+            className="font-serif text-[clamp(3.2rem,9.5vw,9.2rem)] leading-[0.88] font-normal tracking-[-0.03em]"
+          >
+            QUEEN STREET
+          </motion.h1>
+
+          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4 border-t border-[#121212]/15 pt-4 text-[11px] uppercase tracking-[0.22em] text-[#121212]/60">
+            <span>CONTEMPORARY FINE ART GALLERY &amp; WORKING STUDIO</span>
+            <span>EDINBURGH EH2 3NH · +44 131 220 2073</span>
+          </div>
+
+          <div className="mt-14 grid items-end gap-10 lg:grid-cols-12">
+            <div className="overflow-hidden bg-[#EAE5DC] lg:col-span-8">
+              <img
+                src="/images/queenstreet-hero.jpg"
+                alt="Queen Street Art Studio Georgian gallery room in Edinburgh"
+                className="aspect-[16/10] w-full object-cover"
+              />
             </div>
-            <div className="lg:col-span-4 lg:pb-2">
-              <p className="text-sm leading-relaxed text-[#141923]/75 sm:text-base">
-                Step inside 39b Queen Street to experience expressive Scottish
-                landscapes, tactile mixed media, and bespoke commissions crafted
-                under northern skylight.
+            <div className="border-l border-[#121212]/15 pl-6 lg:col-span-4">
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#1D39A8]">
+                ROOM 01 · CURRENT HANG
+              </p>
+              <p className="font-serif mt-4 text-2xl leading-[1.35]">
+                Original oil paintings, tactile mixed media, and bespoke works
+                created under Edinburgh&apos;s northern skylight.
               </p>
               <a
                 href="#catalogue"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#2243B6] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F4EFE6] transition hover:bg-[#141923]"
+                className="mt-6 inline-block border-b border-[#121212] pb-1 text-[11px] uppercase tracking-[0.22em] hover:border-[#1D39A8] hover:text-[#1D39A8]"
               >
-                Browse Available Works <ArrowUpRight className="h-4 w-4" />
+                View Catalogue ↓
               </a>
             </div>
           </div>
-
-          <div className="mt-12 overflow-hidden rounded-[2rem] border border-[#141923]/10 shadow-2xl shadow-[#141923]/10">
-            <motion.img
-              style={{ scale: imgScale }}
-              src="/images/queenstreet-hero.jpg"
-              alt="Sunlit Georgian art gallery interior on Queen Street Edinburgh"
-              className="aspect-[21/9] w-full object-cover"
-            />
-          </div>
         </div>
       </section>
 
-      {/* Filterable Exhibition Catalogue */}
-      <section id="catalogue" className="border-y border-[#141923]/10 bg-[#ECE5D8] py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A64B2A]">
-                Studio Collection
-              </span>
-              <h2 className="font-serif mt-2 text-4xl font-normal sm:text-5xl">
-                Available Originals &amp; Commissions
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {["All", "Landscapes", "Mixed Media", "Commissions"].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setFilter(cat)}
-                  className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition ${
-                    filter === cat
-                      ? "bg-[#2243B6] text-[#F4EFE6]"
-                      : "border border-[#141923]/15 bg-[#F4EFE6] text-[#141923]/75 hover:border-[#2243B6]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+      {/* Archival Wall Grid — Click to Open Fullscreen Viewing Room */}
+      <section
+        id="catalogue"
+        className="border-y border-[#121212]/12 bg-[#EFECE5] py-24 lg:py-32"
+      >
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+          <div className="flex items-end justify-between border-b border-[#121212]/15 pb-6">
+            <h2 className="font-serif text-4xl font-normal sm:text-5xl">
+              Available Works
+            </h2>
+            <span className="text-[10px] uppercase tracking-[0.24em] text-[#121212]/55">
+              CLICK ANY WORK TO INSPECT
+            </span>
           </div>
 
-          <motion.div layout className="mt-12 grid gap-8 md:grid-cols-2">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((work) => (
-                <motion.div
-                  layout
-                  key={work.id}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.4, ease: EASE }}
-                  className="group overflow-hidden rounded-3xl border border-[#141923]/10 bg-[#F4EFE6]"
-                >
-                  <div className="overflow-hidden">
-                    <img
-                      src={work.image}
-                      alt={work.title}
-                      className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex items-end justify-between p-7">
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A64B2A]">
-                        {work.category}
-                      </span>
-                      <h3 className="font-serif mt-1 text-2xl font-medium">
-                        {work.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-[#141923]/65">
-                        {work.medium}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-serif text-2xl text-[#2243B6]">
-                        {work.price}
-                      </p>
-                      <a
-                        href="#visit"
-                        className="mt-1 inline-block text-xs font-semibold uppercase tracking-[0.14em] underline underline-offset-4"
-                      >
-                        Enquire
-                      </a>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Visit & Commission Form */}
-      <section id="visit" className="py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10">
-          <div className="rounded-[2.25rem] border border-[#141923]/10 bg-white/80 p-8 shadow-xl shadow-[#141923]/5 sm:p-12">
-            <div className="text-center">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#2243B6]">
-                <Sparkles className="h-3.5 w-3.5" /> 39b Queen St, Edinburgh EH2 3NH
-              </span>
-              <h2 className="font-serif mt-3 text-4xl font-normal">
-                Arrange a Private Viewing or Commission
-              </h2>
-              <p className="mt-2 text-sm text-[#141923]/70">
-                Call{" "}
-                <a href="tel:+441312202073" className="font-semibold underline">
-                  +44 131 220 2073
-                </a>{" "}
-                or follow{" "}
-                <a
-                  href="https://instagram.com/queen_street_art_studio"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-[#2243B6] underline"
-                >
-                  @queen_street_art_studio
-                </a>
-                .
-              </p>
-            </div>
-
-            {sent ? (
-              <div className="mt-8 rounded-2xl bg-[#2243B6] p-8 text-center text-[#F4EFE6]">
-                <Check className="mx-auto h-9 w-9" />
-                <h3 className="font-serif mt-3 text-2xl">
-                  Thank you, {visitor.name}.
-                </h3>
-                <p className="mt-2 text-sm text-[#F4EFE6]/85">
-                  We have received your gallery enquiry and will reply shortly.
-                </p>
-              </div>
-            ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSent(true);
-                }}
-                className="mt-8 grid gap-5 sm:grid-cols-2"
+          <div className="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
+            {WORKS.map((w) => (
+              <button
+                key={w.id}
+                type="button"
+                onClick={() => setInspecting(w)}
+                className="group text-left"
               >
-                <input
-                  required
-                  type="text"
-                  placeholder="Your name"
-                  value={visitor.name}
-                  onChange={(e) =>
-                    setVisitor({ ...visitor, name: e.target.value })
-                  }
-                  className="rounded-xl border border-[#141923]/15 bg-[#F4EFE6] px-4 py-3.5 text-sm outline-none focus:border-[#2243B6]"
-                />
-                <input
-                  required
-                  type="email"
-                  placeholder="Email address"
-                  value={visitor.email}
-                  onChange={(e) =>
-                    setVisitor({ ...visitor, email: e.target.value })
-                  }
-                  className="rounded-xl border border-[#141923]/15 bg-[#F4EFE6] px-4 py-3.5 text-sm outline-none focus:border-[#2243B6]"
-                />
-                <textarea
-                  rows={3}
-                  placeholder="Which artwork or commission size are you interested in?"
-                  value={visitor.note}
-                  onChange={(e) =>
-                    setVisitor({ ...visitor, note: e.target.value })
-                  }
-                  className="rounded-xl border border-[#141923]/15 bg-[#F4EFE6] px-4 py-3.5 text-sm outline-none focus:border-[#2243B6] sm:col-span-2"
-                />
-                <button
-                  type="submit"
-                  className="rounded-full bg-[#141923] py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#F4EFE6] transition hover:bg-[#2243B6] sm:col-span-2"
-                >
-                  Send Studio Enquiry
-                </button>
-              </form>
-            )}
+                <div className="overflow-hidden bg-[#E2DDD3]">
+                  <img
+                    src={w.image}
+                    alt={w.title}
+                    className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="mt-4 flex items-baseline justify-between border-b border-[#121212]/15 pb-4">
+                  <div>
+                    <span className="text-[10px] uppercase tracking-[0.24em] text-[#1D39A8]">
+                      NO. {w.id}
+                    </span>
+                    <h3 className="font-serif mt-1 text-2xl">{w.title}</h3>
+                    <p className="mt-1 text-xs text-[#121212]/60">
+                      {w.medium} · {w.size}
+                    </p>
+                  </div>
+                  <span className="font-serif text-xl">{w.price}</span>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-[#141923]/10 bg-[#141923] py-8 text-xs text-[#F4EFE6]/60">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 sm:flex-row lg:px-10">
-          <p>© {new Date().getFullYear()} Queen Street Art Studio · Edinburgh</p>
-          <p className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5 text-[#A64B2A]" /> 39b Queen St, EH2 3NH
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Phone className="h-3.5 w-3.5 text-[#A64B2A]" /> +44 131 220 2073
-            </span>
+      {/* Viewing Room Modal */}
+      <AnimatePresence>
+        {inspecting && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setInspecting(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#121212]/90 p-6 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ y: 24, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 12, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="grid max-w-5xl gap-8 bg-[#F8F6F2] p-8 lg:grid-cols-12"
+            >
+              <div className="lg:col-span-7">
+                <img
+                  src={inspecting.image}
+                  alt={inspecting.title}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col justify-between lg:col-span-5">
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.26em] text-[#1D39A8]">
+                    PLATE {inspecting.id}
+                  </span>
+                  <h3 className="font-serif mt-2 text-3xl">
+                    {inspecting.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-[#121212]/70">
+                    {inspecting.medium}
+                  </p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#121212]/50">
+                    {inspecting.size}
+                  </p>
+                  <p className="font-serif mt-6 text-3xl text-[#1D39A8]">
+                    {inspecting.price}
+                  </p>
+                </div>
+                <div className="mt-8 flex items-center justify-between border-t border-[#121212]/15 pt-5">
+                  <a
+                    href="#viewing"
+                    onClick={() => setInspecting(null)}
+                    className="bg-[#121212] px-6 py-3 text-[11px] uppercase tracking-[0.2em] text-[#F8F6F2]"
+                  >
+                    Enquire About Work
+                  </a>
+                  <button
+                    onClick={() => setInspecting(null)}
+                    className="text-xs uppercase tracking-[0.2em] text-[#121212]/60"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Private Viewing Sheet */}
+      <section id="viewing" className="py-24 lg:py-32">
+        <div className="mx-auto max-w-3xl px-6">
+          <p className="text-[10px] uppercase tracking-[0.26em] text-[#1D39A8]">
+            39B QUEEN STREET, EDINBURGH EH2 3NH
           </p>
+          <h2 className="font-serif mt-3 text-4xl font-normal sm:text-5xl">
+            Private Viewings &amp; Commissions
+          </h2>
+
+          {sent ? (
+            <p className="font-serif mt-8 border-t border-[#121212] pt-6 text-2xl italic">
+              Thank you, {form.name}. We will reply to {form.email} shortly.
+            </p>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSent(true);
+              }}
+              className="mt-10 space-y-7"
+            >
+              <input
+                required
+                type="text"
+                placeholder="Your name"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="w-full border-b border-[#121212]/30 bg-transparent pb-3 text-base outline-none focus:border-[#1D39A8]"
+              />
+              <input
+                required
+                type="email"
+                placeholder="Email address"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="w-full border-b border-[#121212]/30 bg-transparent pb-3 text-base outline-none focus:border-[#1D39A8]"
+              />
+              <input
+                type="text"
+                placeholder="Artwork title or commission dimensions"
+                value={form.note}
+                onChange={(e) => setForm({ ...form, note: e.target.value })}
+                className="w-full border-b border-[#121212]/30 bg-transparent pb-3 text-base outline-none focus:border-[#1D39A8]"
+              />
+              <button
+                type="submit"
+                className="border border-[#121212] bg-[#121212] px-9 py-4 text-[11px] uppercase tracking-[0.22em] text-[#F8F6F2] transition hover:bg-transparent hover:text-[#121212]"
+              >
+                Request Viewing
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+
+      <footer className="border-t border-[#121212]/12 py-8 text-[10px] uppercase tracking-[0.24em] text-[#121212]/50">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-6 sm:flex-row lg:px-12">
+          <span>© {new Date().getFullYear()} QUEEN STREET ART STUDIO</span>
+          <span>+44 131 220 2073 · @QUEEN_STREET_ART_STUDIO</span>
         </div>
       </footer>
     </div>
